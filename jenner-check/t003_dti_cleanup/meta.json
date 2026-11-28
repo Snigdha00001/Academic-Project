@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_dti_cleanup",
+  "source_file": "FullProject110 (2).sas",
+  "source_blob_sha": "8baad3ed4fb15d0dc907feeeafe17773efc69149",
+  "source_commit": "0f58ba8918e93c05930af32744cea83a7c40b915",
+  "notes": "The num_check macro and the dti section: zero and 9999 corrections, normality test and IQR outlier check. Data: 30 mock rows written by the autoexec to ./Loan_Risk_Analysis_Dataset.csv; paths rewritten to relative; the import step is the author's own with its FORMAT statements left out."
+}

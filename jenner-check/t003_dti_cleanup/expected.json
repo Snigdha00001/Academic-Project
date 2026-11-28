@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-11-28T12:08:58.105799Z",
+  "_captured_run_id": "r_949451a2b3194160bc1635ce0ca9bfcb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PROJECT.LOAN has 30 observations and 53 variables.",
+    "NOTE: The data set WORK.LOAN has 30 observations and 53 variables.",
+    "NOTE: The data set WORK.LOAN has 30 observations and 53 variables."
+  ],
+  "log_does_not_contain": [
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

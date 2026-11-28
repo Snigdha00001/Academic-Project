@@ -1,0 +1,227 @@
+                                                   The Jenner System             12:08 Saturday, November 28, 2026     1
+
+                                                  The MEANS Procedure
+
+         Variable                        N             Mean          Std Dev          Minimum           Maximum
+         ------------------------------------------------------------------------------------------------------
+         loan_amnt                      30    20466.6666667     9623.0088252     5000.0000000     34000.0000000
+         funded_amnt                    30    20466.6666667     9623.0088252     5000.0000000     34000.0000000
+         int_rate                       30       16.5656667        5.3176367        6.4600000        23.8900000
+         installment                    30      541.4666667      279.0505742      110.0000000      1020.0000000
+         annual_inc                     30    88766.6666667    34451.0480631    34000.0000000    146000.0000000
+         dti                            30       11.3686667        7.1929749        1.6500000        25.5400000
+         delinq_2yrs                    30        0.6333333        0.7183954        0.0000000         2.0000000
+         inq_last_6mths                 30        1.5333333        1.0742546        0.0000000         3.0000000
+         mths_since_last_delinq         23       26.8695652       13.5522703       12.0000000        45.0000000
+         open_acc                       30       11.5333333        4.9947098        5.0000000        20.0000000
+         pub_rec                        30        0.2333333        0.4301831        0.0000000         1.0000000
+         revol_bal                      30    15649.6666667     8757.4369236      544.0000000     29886.0000000
+         revol_util                     30       50.6200000       26.3299803       10.0000000        89.9000000
+         total_acc                      30       21.4333333       11.6993467        5.0000000        40.0000000
+         out_prncp                      30        0.0000000        0.0000000        0.0000000         0.0000000
+         total_pymnt                    30    22513.3333333    10585.3097078     5500.0000000     37400.0000000
+         total_rec_prncp                30    18420.0000000     8660.7079427     4500.0000000     30600.0000000
+         total_rec_int                  30     4093.3333333     1924.6017650     1000.0000000      6800.0000000
+         total_rec_late_fee             30        7.0000000        7.6112440        0.0000000        15.0000000
+         recoveries                     30       36.0000000       55.9309920        0.0000000       120.0000000
+         collection_recovery_fee        30        4.6666667        8.6036613        0.0000000        20.0000000
+         last_pymnt_amnt                30      541.4666667      279.0505742      110.0000000      1020.0000000
+         collections_12_mths_ex_med     30        0.0000000        0.0000000        0.0000000         0.0000000
+         mths_since_last_major_derog    16       40.0000000        0.0000000       40.0000000        40.0000000
+         annual_inc_joint                0                .                .                .                 .
+         dti_joint                       0                .                .                .                 .
+         acc_now_delinq                 30        0.0000000        0.0000000        0.0000000         0.0000000
+         tot_coll_amt                   30      133.3333333      224.8882226        0.0000000       500.0000000
+         tot_cur_bal                    30    90825.2000000    53729.3194008     5022.0000000    183267.0000000
+         total_rev_hi_lim               30    45485.0666667    26933.1361951     5434.0000000     89308.0000000
+         Months_36                      16        1.0000000        0.0000000        1.0000000         1.0000000
+         Months_60                      14        1.0000000        0.0000000        1.0000000         1.0000000
+         ------------------------------------------------------------------------------------------------------
+
+                                                   The Jenner System             12:08 Saturday, November 28, 2026     2
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  dti
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               11.3686667    Sum Observations        341.06
+                            Std Deviation      7.19297489    Variance            51.7388878
+                            Skewness           0.23025681    Kurtosis            -1.2796592
+                            Uncorrected SS      5377.8252    Corrected SS        1500.42775
+                            Coeff Variation    63.2701715    Std Error Mean      1.31325153
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     11.36867     Std Deviation            7.19297
+                                 Median   11.05500     Variance                51.73889
+                                 Mode           .      Range                   23.89000
+                                                       Interquartile Range     13.08000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  8.656884    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max      25.540
+                                                99%           25.540
+                                                95%           21.680
+                                                90%           21.005
+                                                75% Q3        17.070
+                                                50% Median    11.055
+                                                25% Q1         3.990
+                                                10%            2.775
+                                                5%             2.220
+                                                1%             1.650
+                                                0% Min         1.650
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             1.65        19     20.21        11
+                                             2.22        12     20.94        17
+                                             2.43        25     21.07        22
+                                             3.12        13     21.68        24
+                                             3.47        20     25.54        21
+
+                                               Check for normality - dti         12:08 Saturday, November 28, 2026     3
+
+                                                The UNIVARIATE Procedure
+                                                     Variable:  dti
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.925093    Pr < W       0.0364
+                              Kolmogorov-Smirnov    D     0.156590    Pr > D       0.0596
+                              Cramer-von Mises      W-Sq  0.115703    Pr > W-Sq    0.0690
+                              Anderson-Darling      A-Sq  0.772082    Pr > A-Sq    0.0415
+
+                                            Outliers using IQR method - dti      12:08 Saturday, November 28, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                                 Cumulative    Cumulative
+                            outlier    Frequency    Percent     Frequency      Percent
+                            ----------------------------------------------------------------
+                            No                30    100.00           30       100.00
+                                 After replacing outliers of dti with calculated values                                5
+                                                                                 12:08 Saturday, November 28, 2026
+
+                                                The UNIVARIATE Procedure
+                                                 Variable:  dti_updated
+
+                                                        Moments
+
+                            N                          30    Sum Weights                 30
+                            Mean               11.3686667    Sum Observations        341.06
+                            Std Deviation      7.19297489    Variance            51.7388878
+                            Skewness           0.23025681    Kurtosis            -1.2796592
+                            Uncorrected SS      5377.8252    Corrected SS        1500.42775
+                            Coeff Variation    63.2701715    Std Error Mean      1.31325153
+
+
+                                               Basic Statistical Measures
+ 
+                                     Location                    Variability
+
+                                 Mean     11.36867     Std Deviation            7.19297
+                                 Median   11.05500     Variance                51.73889
+                                 Mode           .      Range                   23.89000
+                                                       Interquartile Range     13.08000
+
+
+                                               Tests for Location: Mu0=0
+ 
+                                    Test           -Statistic-    -----p Value------
+
+                                    Student's t    t  8.656884    Pr > |t|    <.0001
+                                    Sign           M        15    Pr >= |M|   <.0001
+                                    Signed Rank    S     232.5    Pr >= |S|   <.0001
+
+
+                                                  Tests for Normality
+ 
+                              Test                  --Statistic---    ------p Value------
+
+                              Shapiro-Wilk          W     0.925093    Pr < W       0.0364
+                              Kolmogorov-Smirnov    D     0.156590    Pr > D       0.0596
+                              Cramer-von Mises      W-Sq  0.115703    Pr > W-Sq    0.0690
+                              Anderson-Darling      A-Sq  0.772082    Pr > A-Sq    0.0415
+
+                                                Quantiles (Definition 5)
+
+                                                Level       Quantile
+                                                ----------  --------
+                                                100% Max      25.540
+                                                99%           25.540
+                                                95%           21.680
+                                                90%           21.005
+                                                75% Q3        17.070
+                                                50% Median    11.055
+                                                25% Q1         3.990
+                                                10%            2.775
+                                                5%             2.220
+                                                1%             1.650
+                                                0% Min         1.650
+
+                                                  Extreme Observations         
+
+                                               Lowest             Highest
+                                            Value       Obs     Value       Obs
+                                         --------  --------  --------  --------
+                                             1.65        19     20.21        11
+                                             2.22        12     20.94        17
+                                             2.43        25     21.07        22
+                                             3.12        13     21.68        24
+                                             3.47        20     25.54        21
+
+
+
+
+      Fitted Normal Distribution for dti_updated
+
+      Parameters for Normal Distribution
+
+Parameter   Symbol    Estimate
+---------   ------    --------
+Mean        Mu        11.36867
+Std Dev     Sigma     7.192975
+
+      Goodness-of-Fit Tests for Normal Distribution
+
+Test                         Statistic   p Value             
+------------------  ----    ----------   -----------   ------
+Kolmogorov-Smirnov  D       0.15659049   Pr > D         0.060
+Cramer-von Mises    W-Sq    0.11570286   Pr > W-Sq      0.069
+Anderson-Darling    A-Sq    0.77208216   Pr > A-Sq      0.041
+
+      Quantiles for Normal Distribution
+
+            ------Quantile------  
+ Percent     Observed    Estimated
+     1.0      1.65000     -5.36470
+     5.0      2.22000     -0.46272
+    10.0      2.77500      2.15050
+    25.0      3.99000      6.51708
+    50.0     11.05500     11.36867
+    75.0     17.07000     16.22025
+    90.0     21.00500     20.58683
+    95.0     21.68000     23.20006
+    99.0     25.54000     28.10203
+

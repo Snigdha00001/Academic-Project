@@ -1,0 +1,891 @@
+                                                   The Jenner System             12:08 Saturday, November 28, 2026     1
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.LOAN              Observations          30
+                          Member Type          DATA                   Variables             53
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 12:08:41    Deleted Observations  0
+                          Last Modified        11/28/2026 12:08:41    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_d8209672c3954b45af3c6ce11bdb43bd/work/3f01ed73-4f37-4066-854d-471e12316fb9/loan.parquet
+ Inode Number       908763
+ Access Permission  rw-r--r--
+ File Size (bytes)  39606
+
+
+                                               Variables in Creation Order
+
+                               #    Variable                       Type    Len    Informat
+
+                               1    Row_ID                         Char     15    $15.
+                               2    id                             Char     15    $15.
+                               3    member_id                      Char     15    $15.
+                               4    loan_amnt                      Num       8    BEST32.
+                               5    funded_amnt                    Num       8    BEST32.
+                               6    term                           Char      9    $9.
+                               7    int_rate                       Num       8    BEST32.
+                               8    installment                    Num       8    BEST32.
+                               9    grade                          Char      1    $1.
+                              10    sub_grade                      Char      2    $2.
+                              11    emp_title                      Char     25    $25.
+                              12    emp_length                     Char      9    $9.
+                              13    home_ownership                 Char      8    $8.
+                              14    annual_inc                     Num       8    BEST32.
+                              15    verification_status            Char     15    $15.
+                              16    issue_d                        Char      6    $6.
+                              17    loan_status                    Char     11    $11.
+                              18    purpose                        Char     18    $18.
+                              19    title                          Char     23    $23.
+                              20    dti                            Num       8    BEST32.
+                              21    delinq_2yrs                    Num       8    BEST32.
+                              22    earliest_cr_line               Char      6    $6.
+                              23    inq_last_6mths                 Num       8    BEST32.
+                              24    mths_since_last_delinq         Num       8    BEST32.
+                              25    open_acc                       Num       8    BEST32.
+                              26    pub_rec                        Num       8    BEST32.
+                              27    revol_bal                      Num       8    BEST32.
+                              28    revol_util                     Num       8    BEST32.
+                              29    total_acc                      Num       8    BEST32.
+                              30    initial_list_status            Char      1    $1.
+                              31    out_prncp                      Num       8    BEST32.
+                              32    total_pymnt                    Num       8    BEST32.
+                              33    total_rec_prncp                Num       8    BEST32.
+                              34    total_rec_int                  Num       8    BEST32.
+                              35    total_rec_late_fee             Num       8    BEST32.
+                              36    recoveries                     Num       8    BEST32.
+                              37    collection_recovery_fee        Num       8    BEST32.
+                              38    last_pymnt_d                   Char      6    $6.
+                              39    last_pymnt_amnt                Num       8    BEST32.
+                              40    next_pymnt_d                   Char      1    $1.
+                              41    last_credit_pull_d             Char      6    $6.
+                              42    collections_12_mths_ex_med     Num       8    BEST32.
+                              43    mths_since_last_major_derog    Num       8    BEST32.
+                              44    application_type               Char     10    $10.
+                              45    annual_inc_joint               Num       8    1.
+                              46    dti_joint                      Num       8    1.
+                              47    acc_now_delinq                 Num       8    BEST32.
+                              48    tot_coll_amt                   Num       8    BEST32.
+                              49    tot_cur_bal                    Num       8    BEST32.
+                              50    total_rev_hi_lim               Num       8    BEST32.
+                              51    VAR51                          Char      1    $1.
+                              52    Months_36                      Num       8    1.
+                              53    Months_60                      Num       8    1.
+
+                                                   The Jenner System             12:08 Saturday, November 28, 2026     2
+
+
+
+
+        Row_             member_    loan_    funded_                  int_                            sub_     emp_
+ Obs     ID     id         id        amnt      amnt     term          rate    installment    grade    grade    title
+
+   1    R1      10001     20001     22500     22500     60 months    17.72         495         D       D5      Teacher
+   2    R2      10002     20002      5000      5000     60 months    16.02         110         A       A3      Manager
+   3    R3      10003     20003     31000     31000     36 months    20.30         930         B       B2      Teacher
+   4    R4      10004     20004     33500     33500     36 months     7.24        1005         D       D3      Manager
+   5    R5      10005     20005      7000      7000     36 months    15.89         210         D       D2      Manager
+   6    R6      10006     20006     22000     22000     60 months    21.47         484         F       F5      Teacher
+   7    R7      10007     20007      8000      8000     60 months     6.46         176         E       E2
+   8    R8      10008     20008     25000     25000     36 months    22.45         750         E       E5      Driver
+   9    R9      10009     20009     18500     18500     36 months    23.22         555         E       E3      Driver
+  10    R10     10010     20010      7500      7500     60 months    13.13         165         F       F1      Nurse
+
+
+
+
+        emp_           home_      annual_    verification_      issue_
+ Obs    length       ownership      inc      status               d       loan_status    purpose
+
+   1    10+ years    MORTGAGE       34000    Verified           Dec-11    Current        credit_card
+   2    5 years      MORTGAGE       42000    Verified           Dec-11    Current        car
+   3    10+ years    MORTGAGE      114000    Not Verified       Dec-11    Charged Off    other
+   4    < 1 year     RENT           36000    Source Verified    Dec-11    Current        car
+   5    10+ years    MORTGAGE      138000    Not Verified       Dec-11    Charged Off    other
+   6    3 years      MORTGAGE      146000    Source Verified    Dec-11    Charged Off    other
+   7    3 years      RENT          136000    Source Verified    Dec-11    Charged Off    car
+   8    < 1 year     MORTGAGE      122000    Not Verified       Dec-11    Current        car
+   9    < 1 year     RENT           82000    Verified           Dec-11    Fully Paid     other
+  10    5 years      RENT           76000    Verified           Dec-11    Fully Paid     other
+
+
+                                                                         mths_
+                                                                inq_    since_
+                                       delinq_    earliest_    last_     last_    open_    pub_    revol_    revol_
+ Obs    title                  dti       2yrs      cr_line     6mths    delinq     acc      rec      bal      util
+
+   1    Debt consolidation     3.49       1        Jan-95        0        12         5       1      14410     10.0
+   2    Credit card refi       3.99       2        Jan-95        1        30         6       1      23834     10.3
+   3    Car loan              18.66       0        Jan-95        0        45         8       0       5480     84.3
+   4    Other                  9.25       1        Jan-95        2         .        17       0       6006     56.9
+   5    Credit card refi       5.38       0        Jan-95        1        12        10       0      16391     75.6
+   6    Other                 12.43       1        Jan-95        3         .         9       0       7340     42.5
+   7    Car loan              14.75       0        Jan-95        3        45        18       0      10718     12.3
+   8    Credit card refi      11.32       0        Jan-95        2        12         9       0      27315     39.1
+   9    Credit card refi      10.79       1        Jan-95        0        45        14       1       3278     75.9
+  10    Credit card refi      18.74       2        Jan-95        3        30         7       1      18466     16.1
+
+
+                                                                     total_
+                  initial_                       total_    total_     rec_                   collection_    last_
+        total_     list_       out_    total_     rec_      rec_      late_                   recovery_     pymnt_
+ Obs      acc      status     prncp     pymnt     prncp      int       fee     recoveries        fee          d
+
+   1      12         f          0       24750     20250     4500       15          120            20        Jan-15
+   2       8         f          0        5500      4500     1000        0          120            20        Jan-15
+   3      31         f          0       34100     27900     6200       15            0            20        Jan-15
+   4      36         f          0       36850     30150     6700        0            0             0        Jan-15
+   5      16         w          0        7700      6300     1400        0            0             0        Jan-15
+   6      12         w          0       24200     19800     4400       15            0             0        Jan-15
+   7      11         w          0        8800      7200     1600       15            0             0        Jan-15
+   8      19         f          0       27500     22500     5000       15            0             0        Jan-15
+   9      12         w          0       20350     16650     3700       15            0             0        Jan-15
+  10       5         f          0        8250      6750     1500       15          120             0        Jan-15
+
+                                                        mths_
+                                                       since_
+         last_    next_      last_     collections_     last_                    annual_              acc_      tot_
+        pymnt_    pymnt_    credit_      12_mths_      major_    application_      inc_      dti_     now_     coll_
+ Obs     amnt       d       pull_d        ex_med        derog        type         joint     joint    delinq     amt
+
+   1      495               Jan-16           0            .       INDIVIDUAL        .         .         0       500
+   2      110               Jan-16           0           40       INDIVIDUAL        .         .         0         0
+   3      930               Jan-16           0           40       INDIVIDUAL        .         .         0         0
+   4     1005               Jan-16           0            .       INDIVIDUAL        .         .         0         0
+   5      210               Jan-16           0           40       INDIVIDUAL        .         .         0       500
+   6      484               Jan-16           0            .       INDIVIDUAL        .         .         0       500
+   7      176               Jan-16           0            .       INDIVIDUAL        .         .         0       500
+   8      750               Jan-16           0            .       INDIVIDUAL        .         .         0         0
+   9      555               Jan-16           0            .       INDIVIDUAL        .         .         0         0
+  10      165               Jan-16           0           40       INDIVIDUAL        .         .         0         0
+
+
+                  total_
+         tot_      rev_
+         cur_       hi_              Months_    Months_
+ Obs      bal       lim     VAR51       36         60
+
+   1    154496     56993                .          1
+   2    123054     81750                .          1
+   3    183267     50898                1          .
+   4    103485     70078                1          .
+   5     97797     84929                1          .
+   6     40653     75335                .          1
+   7      7054     31897                .          1
+   8     74247     66897                1          .
+   9    167682     48583                1          .
+  10     56323      8669                .          1
+
+                                                   The Jenner System             12:08 Saturday, November 28, 2026     3
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.LOAN              Observations          30
+                          Member Type          DATA                   Variables             53
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 12:08:41    Deleted Observations  0
+                          Last Modified        11/28/2026 12:08:41    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                            Engine/Host Dependent Information
+
+ Filename           /tmp/work/r_d8209672c3954b45af3c6ce11bdb43bd/work/3f01ed73-4f37-4066-854d-471e12316fb9/loan.parquet
+ Inode Number       908763
+ Access Permission  rw-r--r--
+ File Size (bytes)  39606
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                               #    Variable                       Type    Len    Informat
+
+                              47    acc_now_delinq                 Num       8    BEST32.
+                              14    annual_inc                     Num       8    BEST32.
+                              45    annual_inc_joint               Num       8    1.
+                              44    application_type               Char     10    $10.
+                              42    collections_12_mths_ex_med     Num       8    BEST32.
+                              37    collection_recovery_fee        Num       8    BEST32.
+                              21    delinq_2yrs                    Num       8    BEST32.
+                              20    dti                            Num       8    BEST32.
+                              46    dti_joint                      Num       8    1.
+                              22    earliest_cr_line               Char      6    $6.
+                              12    emp_length                     Char      9    $9.
+                              11    emp_title                      Char     25    $25.
+                               5    funded_amnt                    Num       8    BEST32.
+                               9    grade                          Char      1    $1.
+                              13    home_ownership                 Char      8    $8.
+                               2    id                             Char     15    $15.
+                              30    initial_list_status            Char      1    $1.
+                              23    inq_last_6mths                 Num       8    BEST32.
+                               8    installment                    Num       8    BEST32.
+                               7    int_rate                       Num       8    BEST32.
+                              16    issue_d                        Char      6    $6.
+                              41    last_credit_pull_d             Char      6    $6.
+                              39    last_pymnt_amnt                Num       8    BEST32.
+                              38    last_pymnt_d                   Char      6    $6.
+                               4    loan_amnt                      Num       8    BEST32.
+                              17    loan_status                    Char     11    $11.
+                               3    member_id                      Char     15    $15.
+                              52    Months_36                      Num       8    1.
+                              53    Months_60                      Num       8    1.
+                              24    mths_since_last_delinq         Num       8    BEST32.
+                              43    mths_since_last_major_derog    Num       8    BEST32.
+                              40    next_pymnt_d                   Char      1    $1.
+                              25    open_acc                       Num       8    BEST32.
+                              31    out_prncp                      Num       8    BEST32.
+                              26    pub_rec                        Num       8    BEST32.
+                              18    purpose                        Char     18    $18.
+                              36    recoveries                     Num       8    BEST32.
+                              27    revol_bal                      Num       8    BEST32.
+                              28    revol_util                     Num       8    BEST32.
+                               1    Row_ID                         Char     15    $15.
+                              10    sub_grade                      Char      2    $2.
+                               6    term                           Char      9    $9.
+                              19    title                          Char     23    $23.
+                              29    total_acc                      Num       8    BEST32.
+                              32    total_pymnt                    Num       8    BEST32.
+                              34    total_rec_int                  Num       8    BEST32.
+                              35    total_rec_late_fee             Num       8    BEST32.
+                              33    total_rec_prncp                Num       8    BEST32.
+                              50    total_rev_hi_lim               Num       8    BEST32.
+                              48    tot_coll_amt                   Num       8    BEST32.
+                              49    tot_cur_bal                    Num       8    BEST32.
+                              51    VAR51                          Char      1    $1.
+                              15    verification_status            Char     15    $15.
+
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     4
+
+                                                   The FREQ Procedure
+
+                                                emp_length    Frequency
+                                                ------------------------
+                                                10+ years             6
+                                                3 years               7
+                                                5 years               8
+                                                < 1 year              9
+
+                                            title                 Frequency
+                                            --------------------------------
+                                            Car loan                      7
+                                            Credit card refi             10
+                                            Debt consolidation            5
+                                            Other                         8
+
+                                               last_pymnt_d    Frequency
+                                               --------------------------
+                                               Jan-15                 30
+
+                                               next_pymnt_d    Frequency
+                                               --------------------------
+
+                                                 Frequency Missing = 30
+
+                                                  VAR51    Frequency
+                                                  -------------------
+
+                                                 Frequency Missing = 30
+
+                                             annual_inc_joint    Frequency
+                                             ------------------------------
+
+                                                 Frequency Missing = 30
+
+                                                dti_joint    Frequency
+                                                -----------------------
+
+                                                 Frequency Missing = 30
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     5
+
+
+
+
+        Row_             member_    loan_    funded_                  int_                            sub_     emp_
+ Obs     ID     id         id        amnt      amnt     term          rate    installment    grade    grade    title
+
+   1    R1      10001     20001     22500     22500     60 MONTHS    17.72         495         D       D5      TEACHER
+   2    R2      10002     20002      5000      5000     60 MONTHS    16.02         110         A       A3      MANAGER
+   3    R3      10003     20003     31000     31000     36 MONTHS    20.30         930         B       B2      TEACHER
+   4    R4      10004     20004     33500     33500     36 MONTHS     7.24        1005         D       D3      MANAGER
+   5    R5      10005     20005      7000      7000     36 MONTHS    15.89         210         D       D2      MANAGER
+   6    R6      10006     20006     22000     22000     60 MONTHS    21.47         484         F       F5      TEACHER
+   7    R7      10007     20007      8000      8000     60 MONTHS     6.46         176         E       E2
+   8    R8      10008     20008     25000     25000     36 MONTHS    22.45         750         E       E5      DRIVER
+   9    R9      10009     20009     18500     18500     36 MONTHS    23.22         555         E       E3      DRIVER
+  10    R10     10010     20010      7500      7500     60 MONTHS    13.13         165         F       F1      NURSE
+  11    R11     10011     20011     18000     18000     36 MONTHS    10.33         540         E       E3      DRIVER
+  12    R12     10012     20012      9500      9500     36 MONTHS    18.28         285         C       C5      MANAGER
+  13    R13     10013     20013     18500     18500     60 MONTHS    21.12         407         B       B4      TEACHER
+  14    R14     10014     20014     12000     12000     60 MONTHS    13.27         264         E       E2      DRIVER
+  15    R15     10015     20015     19000     19000     60 MONTHS    13.60         418         G       G3      MANAGER
+  16    R16     10016     20016     23500     23500     60 MONTHS    22.68         517         D       D5      NURSE
+  17    R17     10017     20017     34000     34000     36 MONTHS    15.26        1020         B       B4      TEACHER
+  18    R18     10018     20018      7000      7000     36 MONTHS    21.67         210         D       D3
+  19    R19     10019     20019     32000     32000     36 MONTHS     9.62         960         F       F1      TEACHER
+  20    R20     10020     20020     11000     11000     36 MONTHS    18.87         330         G       G4
+
+
+
+
+        emp_           home_      annual_    verification_      issue_
+ Obs    length       ownership      inc      status               d       loan_status    purpose
+
+   1    10+ YEARS    MORTGAGE       34000    VERIFIED           DEC-11    CURRENT        CREDIT_CARD
+   2    5 YEARS      MORTGAGE       42000    VERIFIED           DEC-11    CURRENT        CAR
+   3    10+ YEARS    MORTGAGE      114000    NOT VERIFIED       DEC-11    CHARGED OFF    OTHER
+   4    < 1 YEAR     RENT           36000    SOURCE VERIFIED    DEC-11    CURRENT        CAR
+   5    10+ YEARS    MORTGAGE      138000    NOT VERIFIED       DEC-11    CHARGED OFF    OTHER
+   6    3 YEARS      MORTGAGE      146000    SOURCE VERIFIED    DEC-11    CHARGED OFF    OTHER
+   7    3 YEARS      RENT          136000    SOURCE VERIFIED    DEC-11    CHARGED OFF    CAR
+   8    < 1 YEAR     MORTGAGE      122000    NOT VERIFIED       DEC-11    CURRENT        CAR
+   9    < 1 YEAR     RENT           82000    VERIFIED           DEC-11    FULLY PAID     OTHER
+  10    5 YEARS      RENT           76000    VERIFIED           DEC-11    FULLY PAID     OTHER
+  11    3 YEARS      RENT          100000    VERIFIED           DEC-11    CURRENT        CAR
+  12    < 1 YEAR     MORTGAGE       92000    VERIFIED           DEC-11    FULLY PAID     CREDIT_CARD
+  13    3 YEARS      OWN            42000    NOT VERIFIED       DEC-11    FULLY PAID     CREDIT_CARD
+  14    10+ YEARS    RENT           78000    SOURCE VERIFIED    DEC-11    CHARGED OFF    DEBT_CONSOLID
+  15    5 YEARS      MORTGAGE      141000    SOURCE VERIFIED    DEC-11    CURRENT        OTHER
+  16    < 1 YEAR     MORTGAGE       59000    SOURCE VERIFIED    DEC-11    FULLY PAID     DEBT_CONSOLID
+  17    3 YEARS      MORTGAGE       56000    NOT VERIFIED       DEC-11    CURRENT        OTHER
+  18    5 YEARS      MORTGAGE      110000    NOT VERIFIED       DEC-11    FULLY PAID     OTHER
+  19    10+ YEARS    RENT           89000    VERIFIED           DEC-11    CHARGED OFF    DEBT_CONSOLID
+  20    5 YEARS      MORTGAGE       90000    SOURCE VERIFIED    DEC-11    CURRENT        DEBT_CONSOLID
+
+
+                                                                         mths_
+                                                                inq_    since_
+                                       delinq_    earliest_    last_     last_    open_    pub_    revol_    revol_
+ Obs    title                  dti       2yrs      cr_line     6mths    delinq     acc      rec      bal      util
+
+   1    DEBT CONSOLIDATION     3.49       1        JAN-95        0        12         5       1      14410     10.0
+   2    CREDIT CARD REFI       3.99       2        JAN-95        1        30         6       1      23834     10.3
+   3    CAR LOAN              18.66       0        JAN-95        0        45         8       0       5480     84.3
+   4    OTHER                  9.25       1        JAN-95        2         .        17       0       6006     56.9
+   5    CREDIT CARD REFI       5.38       0        JAN-95        1        12        10       0      16391     75.6
+   6    OTHER                 12.43       1        JAN-95        3         .         9       0       7340     42.5
+   7    CAR LOAN              14.75       0        JAN-95        3        45        18       0      10718     12.3
+   8    CREDIT CARD REFI      11.32       0        JAN-95        2        12         9       0      27315     39.1
+   9    CREDIT CARD REFI      10.79       1        JAN-95        0        45        14       1       3278     75.9
+  10    CREDIT CARD REFI      18.74       2        JAN-95        3        30         7       1      18466     16.1
+  11    OTHER                 20.21       2        JAN-95        3        12        20       0      17654     48.4
+  12    CAR LOAN               2.22       0        JAN-95        3         .         5       0      11169     57.1
+  13    OTHER                  3.12       0        JAN-95        0        12        14       0       8793     80.0
+  14    CAR LOAN              17.07       1        JAN-95        0        45        13       1      20944     30.1
+  15    CAR LOAN               3.59       0        JAN-95        1        45         5       0       1051     58.9
+  16    CREDIT CARD REFI       8.59       0        JAN-95        1        30        12       1      25387     22.5
+  17    CAR LOAN              20.94       0        JAN-95        2        12         7       0      11888     88.5
+  18    CREDIT CARD REFI       5.57       1        JAN-95        0        30        14       0      18426     32.5
+  19    OTHER                  1.65       0        JAN-95        1         .        19       0      22046     80.9
+  20    CREDIT CARD REFI       3.47       0        JAN-95        1        30         6       0      27888     43.4
+
+
+                                                                     total_
+                  initial_                       total_    total_     rec_                   collection_    last_
+        total_     list_       out_    total_     rec_      rec_      late_                   recovery_     pymnt_
+ Obs      acc      status     prncp     pymnt     prncp      int       fee     recoveries        fee          d
+
+   1      12         F          0       24750     20250     4500       15          120            20        JAN-15
+   2       8         F          0        5500      4500     1000        0          120            20        JAN-15
+   3      31         F          0       34100     27900     6200       15            0            20        JAN-15
+   4      36         F          0       36850     30150     6700        0            0             0        JAN-15
+   5      16         W          0        7700      6300     1400        0            0             0        JAN-15
+   6      12         W          0       24200     19800     4400       15            0             0        JAN-15
+   7      11         W          0        8800      7200     1600       15            0             0        JAN-15
+   8      19         F          0       27500     22500     5000       15            0             0        JAN-15
+   9      12         W          0       20350     16650     3700       15            0             0        JAN-15
+  10       5         F          0        8250      6750     1500       15          120             0        JAN-15
+  11      33         F          0       19800     16200     3600       15            0             0        JAN-15
+  12      37         F          0       10450      8550     1900       15            0             0        JAN-15
+  13      34         F          0       20350     16650     3700       15            0             0        JAN-15
+  14       9         F          0       13200     10800     2400        0            0             0        JAN-15
+  15      21         F          0       20900     17100     3800       15            0             0        JAN-15
+  16      33         F          0       25850     21150     4700        0            0             0        JAN-15
+  17      13         F          0       37400     30600     6800        0          120            20        JAN-15
+  18       7         W          0        7700      6300     1400        0            0             0        JAN-15
+  19      29         W          0       35200     28800     6400       15            0             0        JAN-15
+  20       8         F          0       12100      9900     2200       15          120            20        JAN-15
+
+                                                        mths_
+                                                       since_
+         last_    next_      last_     collections_     last_                    annual_              acc_      tot_
+        pymnt_    pymnt_    credit_      12_mths_      major_    application_      inc_      dti_     now_     coll_
+ Obs     amnt       d       pull_d        ex_med        derog        type         joint     joint    delinq     amt
+
+   1      495               JAN-16           0            .       INDIVIDUAL        .         .         0       500
+   2      110               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+   3      930               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+   4     1005               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+   5      210               JAN-16           0           40       INDIVIDUAL        .         .         0       500
+   6      484               JAN-16           0            .       INDIVIDUAL        .         .         0       500
+   7      176               JAN-16           0            .       INDIVIDUAL        .         .         0       500
+   8      750               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+   9      555               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+  10      165               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  11      540               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+  12      285               JAN-16           0           40       INDIVIDUAL        .         .         0       500
+  13      407               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  14      264               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  15      418               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  16      517               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  17     1020               JAN-16           0           40       INDIVIDUAL        .         .         0         0
+  18      210               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+  19      960               JAN-16           0           40       INDIVIDUAL        .         .         0       500
+  20      330               JAN-16           0            .       INDIVIDUAL        .         .         0         0
+
+
+                  total_
+         tot_      rev_
+         cur_       hi_              Months_    Months_
+ Obs      bal       lim     VAR51       36         60
+
+   1    154496     56993                .          1
+   2    123054     81750                .          1
+   3    183267     50898                1          .
+   4    103485     70078                1          .
+   5     97797     84929                1          .
+   6     40653     75335                .          1
+   7      7054     31897                .          1
+   8     74247     66897                1          .
+   9    167682     48583                1          .
+  10     56323      8669                .          1
+  11    125123     86146                1          .
+  12     65921     73578                1          .
+  13    176068     34322                .          1
+  14     11377     28796                .          1
+  15    119954      6513                .          1
+  16      5022      7416                .          1
+  17     43794     12261                1          .
+  18    101041     15995                1          .
+  19    163190     89308                1          .
+  20     70151      5434                1          .
+
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     6
+
+                                                 The CONTENTS Procedure
+
+                          Data Set Name        WORK.LOAN_MISSING      Observations          30
+                          Member Type          DATA                   Variables             53
+                          Engine               PARQUET                Indexes               0
+                          Created              11/28/2026 12:08:41    Deleted Observations  0
+                          Last Modified        11/28/2026 12:08:41    Compressed            NO
+                          Protection                                  Sorted                NO
+                          Data Set Type
+                          Label
+                          Encoding             utf-8  Unicode (UTF-8)
+
+
+                                               Engine/Host Dependent Information
+
+Filename           /tmp/work/r_d8209672c3954b45af3c6ce11bdb43bd/work/3f01ed73-4f37-4066-854d-471e12316fb9/loan_missing.parquet
+Inode Number       908778
+Access Permission  rw-r--r--
+File Size (bytes)  40116
+
+
+                                       Alphabetic List of Variables and Attributes
+
+                          #    Variable                       Type    Len    Format    Informat
+
+                         48    acc_now_delinq                 Num       8              BEST32.
+                         18    annual_inc                     Num       8              BEST32.
+                         46    annual_inc_joint               Num       8              1.
+                         45    application_type               Char     10              $10.
+                         43    collections_12_mths_ex_med     Num       8              BEST32.
+                         40    collection_recovery_fee        Num       8              BEST32.
+                         24    delinq_2yrs                    Num       8              BEST32.
+                         23    dti                            Num       8              BEST32.
+                         47    dti_joint                      Num       8              1.
+                         25    earliest_cr_line               Char      6              $6.
+                          2    emp_length                     Char     10    $10.      $9.
+                          1    emp_title                      Char    100    $100.     $25.
+                         11    funded_amnt                    Num       8              BEST32.
+                         15    grade                          Char      1              $1.
+                         17    home_ownership                 Char      8              $8.
+                          8    id                             Char     15              $15.
+                         33    initial_list_status            Char      1              $1.
+                         26    inq_last_6mths                 Num       8              BEST32.
+                         14    installment                    Num       8              BEST32.
+                         13    int_rate                       Num       8              BEST32.
+                         20    issue_d                        Char      6              $6.
+                         42    last_credit_pull_d             Char      6              $6.
+                         41    last_pymnt_amnt                Num       8              BEST32.
+                          4    last_pymnt_d                   Char     10    $10.      $6.
+                         10    loan_amnt                      Num       8              BEST32.
+                         21    loan_status                    Char     11              $11.
+                          9    member_id                      Char     15              $15.
+                         52    Months_36                      Num       8              1.
+                         53    Months_60                      Num       8              1.
+                         27    mths_since_last_delinq         Num       8              BEST32.
+                         44    mths_since_last_major_derog    Num       8              BEST32.
+                          5    next_pymnt_d                   Char     10    $10.      $1.
+                         28    open_acc                       Num       8              BEST32.
+                         34    out_prncp                      Num       8              BEST32.
+                         29    pub_rec                        Num       8              BEST32.
+                         22    purpose                        Char     18              $18.
+                         39    recoveries                     Num       8              BEST32.
+                         30    revol_bal                      Num       8              BEST32.
+                         31    revol_util                     Num       8              BEST32.
+                          7    Row_ID                         Char     15              $15.
+                         16    sub_grade                      Char      2              $2.
+                         12    term                           Char      9              $9.
+                          3    title                          Char    100    $100.     $23.
+                         32    total_acc                      Num       8              BEST32.
+                         35    total_pymnt                    Num       8              BEST32.
+                         37    total_rec_int                  Num       8              BEST32.
+                         38    total_rec_late_fee             Num       8              BEST32.
+                         36    total_rec_prncp                Num       8              BEST32.
+                         51    total_rev_hi_lim               Num       8              BEST32.
+                         49    tot_coll_amt                   Num       8              BEST32.
+                         50    tot_cur_bal                    Num       8              BEST32.
+                          6    VAR51                          Char    100    $100.     $1.
+                         19    verification_status            Char     15              $15.
+
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     7
+
+
+
+
+
+ Obs    emp_title
+
+   1    TEACHER
+   2    MANAGER
+   3    TEACHER
+   4    MANAGER
+   5    MANAGER
+   6    TEACHER
+   7    Undeclared
+   8    DRIVER
+   9    DRIVER
+  10    NURSE
+  11    DRIVER
+  12    MANAGER
+  13    TEACHER
+  14    DRIVER
+  15    MANAGER
+  16    NURSE
+  17    TEACHER
+  18    Undeclared
+  19    TEACHER
+  20    Undeclared
+
+
+
+
+
+ Obs    emp_length
+
+   1    10+ YEARS
+   2    5 YEARS
+   3    10+ YEARS
+   4    < 1 YEAR
+   5    10+ YEARS
+   6    3 YEARS
+   7    3 YEARS
+   8    < 1 YEAR
+   9    < 1 YEAR
+  10    5 YEARS
+  11    3 YEARS
+  12    < 1 YEAR
+  13    3 YEARS
+  14    10+ YEARS
+  15    5 YEARS
+  16    < 1 YEAR
+  17    3 YEARS
+  18    5 YEARS
+  19    10+ YEARS
+  20    5 YEARS
+
+
+
+
+
+ Obs    title
+
+   1    DEBT CONSOLIDATION
+   2    CREDIT CARD REFI
+   3    CAR LOAN
+   4    OTHER
+   5    CREDIT CARD REFI
+   6    OTHER
+   7    CAR LOAN
+   8    CREDIT CARD REFI
+   9    CREDIT CARD REFI
+  10    CREDIT CARD REFI
+  11    OTHER
+  12    CAR LOAN
+  13    OTHER
+  14    CAR LOAN
+  15    CAR LOAN
+  16    CREDIT CARD REFI
+  17    CAR LOAN
+  18    CREDIT CARD REFI
+  19    OTHER
+  20    CREDIT CARD REFI
+
+
+
+
+        last_         next_
+ Obs    pymnt_d       pymnt_d
+
+   1    JAN-15        Undeclared
+   2    JAN-15        Undeclared
+   3    JAN-15        Undeclared
+   4    JAN-15        Undeclared
+   5    JAN-15        Undeclared
+   6    JAN-15        Undeclared
+   7    JAN-15        Undeclared
+   8    JAN-15        Undeclared
+   9    JAN-15        Undeclared
+  10    JAN-15        Undeclared
+  11    JAN-15        Undeclared
+  12    JAN-15        Undeclared
+  13    JAN-15        Undeclared
+  14    JAN-15        Undeclared
+  15    JAN-15        Undeclared
+  16    JAN-15        Undeclared
+  17    JAN-15        Undeclared
+  18    JAN-15        Undeclared
+  19    JAN-15        Undeclared
+  20    JAN-15        Undeclared
+
+
+
+
+                                                                                                                Row_
+ Obs    VAR51                                                                                                    ID
+
+   1    Undeclared                                                                                              R1
+   2    Undeclared                                                                                              R2
+   3    Undeclared                                                                                              R3
+   4    Undeclared                                                                                              R4
+   5    Undeclared                                                                                              R5
+   6    Undeclared                                                                                              R6
+   7    Undeclared                                                                                              R7
+   8    Undeclared                                                                                              R8
+   9    Undeclared                                                                                              R9
+  10    Undeclared                                                                                              R10
+  11    Undeclared                                                                                              R11
+  12    Undeclared                                                                                              R12
+  13    Undeclared                                                                                              R13
+  14    Undeclared                                                                                              R14
+  15    Undeclared                                                                                              R15
+  16    Undeclared                                                                                              R16
+  17    Undeclared                                                                                              R17
+  18    Undeclared                                                                                              R18
+  19    Undeclared                                                                                              R19
+  20    Undeclared                                                                                              R20
+
+
+
+
+                 member_    loan_    funded_                  int_                            sub_       home_
+ Obs    id         id        amnt      amnt     term          rate    installment    grade    grade    ownership
+
+   1    10001     20001     22500     22500     60 MONTHS    17.72         495         D       D5      MORTGAGE
+   2    10002     20002      5000      5000     60 MONTHS    16.02         110         A       A3      MORTGAGE
+   3    10003     20003     31000     31000     36 MONTHS    20.30         930         B       B2      MORTGAGE
+   4    10004     20004     33500     33500     36 MONTHS     7.24        1005         D       D3      RENT
+   5    10005     20005      7000      7000     36 MONTHS    15.89         210         D       D2      MORTGAGE
+   6    10006     20006     22000     22000     60 MONTHS    21.47         484         F       F5      MORTGAGE
+   7    10007     20007      8000      8000     60 MONTHS     6.46         176         E       E2      RENT
+   8    10008     20008     25000     25000     36 MONTHS    22.45         750         E       E5      MORTGAGE
+   9    10009     20009     18500     18500     36 MONTHS    23.22         555         E       E3      RENT
+  10    10010     20010      7500      7500     60 MONTHS    13.13         165         F       F1      RENT
+  11    10011     20011     18000     18000     36 MONTHS    10.33         540         E       E3      RENT
+  12    10012     20012      9500      9500     36 MONTHS    18.28         285         C       C5      MORTGAGE
+  13    10013     20013     18500     18500     60 MONTHS    21.12         407         B       B4      OWN
+  14    10014     20014     12000     12000     60 MONTHS    13.27         264         E       E2      RENT
+  15    10015     20015     19000     19000     60 MONTHS    13.60         418         G       G3      MORTGAGE
+  16    10016     20016     23500     23500     60 MONTHS    22.68         517         D       D5      MORTGAGE
+  17    10017     20017     34000     34000     36 MONTHS    15.26        1020         B       B4      MORTGAGE
+  18    10018     20018      7000      7000     36 MONTHS    21.67         210         D       D3      MORTGAGE
+  19    10019     20019     32000     32000     36 MONTHS     9.62         960         F       F1      RENT
+  20    10020     20020     11000     11000     36 MONTHS    18.87         330         G       G4      MORTGAGE
+
+
+
+                                                                                                                  inq_
+        annual_    verification_      issue_                                             delinq_    earliest_    last_
+ Obs      inc      status               d       loan_status    purpose           dti       2yrs      cr_line     6mths
+
+   1      34000    VERIFIED           DEC-11    CURRENT        CREDIT_CARD       3.49       1        JAN-95        0
+   2      42000    VERIFIED           DEC-11    CURRENT        CAR               3.99       2        JAN-95        1
+   3     114000    NOT VERIFIED       DEC-11    CHARGED OFF    OTHER            18.66       0        JAN-95        0
+   4      36000    SOURCE VERIFIED    DEC-11    CURRENT        CAR               9.25       1        JAN-95        2
+   5     138000    NOT VERIFIED       DEC-11    CHARGED OFF    OTHER             5.38       0        JAN-95        1
+   6     146000    SOURCE VERIFIED    DEC-11    CHARGED OFF    OTHER            12.43       1        JAN-95        3
+   7     136000    SOURCE VERIFIED    DEC-11    CHARGED OFF    CAR              14.75       0        JAN-95        3
+   8     122000    NOT VERIFIED       DEC-11    CURRENT        CAR              11.32       0        JAN-95        2
+   9      82000    VERIFIED           DEC-11    FULLY PAID     OTHER            10.79       1        JAN-95        0
+  10      76000    VERIFIED           DEC-11    FULLY PAID     OTHER            18.74       2        JAN-95        3
+  11     100000    VERIFIED           DEC-11    CURRENT        CAR              20.21       2        JAN-95        3
+  12      92000    VERIFIED           DEC-11    FULLY PAID     CREDIT_CARD       2.22       0        JAN-95        3
+  13      42000    NOT VERIFIED       DEC-11    FULLY PAID     CREDIT_CARD       3.12       0        JAN-95        0
+  14      78000    SOURCE VERIFIED    DEC-11    CHARGED OFF    DEBT_CONSOLID    17.07       1        JAN-95        0
+  15     141000    SOURCE VERIFIED    DEC-11    CURRENT        OTHER             3.59       0        JAN-95        1
+  16      59000    SOURCE VERIFIED    DEC-11    FULLY PAID     DEBT_CONSOLID     8.59       0        JAN-95        1
+  17      56000    NOT VERIFIED       DEC-11    CURRENT        OTHER            20.94       0        JAN-95        2
+  18     110000    NOT VERIFIED       DEC-11    FULLY PAID     OTHER             5.57       1        JAN-95        0
+  19      89000    VERIFIED           DEC-11    CHARGED OFF    DEBT_CONSOLID     1.65       0        JAN-95        1
+  20      90000    SOURCE VERIFIED    DEC-11    CURRENT        DEBT_CONSOLID     3.47       0        JAN-95        1
+
+
+         mths_
+        since_                                                   initial_                       total_    total_
+         last_    open_    pub_    revol_    revol_    total_     list_       out_    total_     rec_      rec_
+ Obs    delinq     acc      rec      bal      util       acc      status     prncp     pymnt     prncp      int
+
+   1      12         5       1      14410     10.0       12         F          0       24750     20250     4500
+   2      30         6       1      23834     10.3        8         F          0        5500      4500     1000
+   3      45         8       0       5480     84.3       31         F          0       34100     27900     6200
+   4       .        17       0       6006     56.9       36         F          0       36850     30150     6700
+   5      12        10       0      16391     75.6       16         W          0        7700      6300     1400
+   6       .         9       0       7340     42.5       12         W          0       24200     19800     4400
+   7      45        18       0      10718     12.3       11         W          0        8800      7200     1600
+   8      12         9       0      27315     39.1       19         F          0       27500     22500     5000
+   9      45        14       1       3278     75.9       12         W          0       20350     16650     3700
+  10      30         7       1      18466     16.1        5         F          0        8250      6750     1500
+  11      12        20       0      17654     48.4       33         F          0       19800     16200     3600
+  12       .         5       0      11169     57.1       37         F          0       10450      8550     1900
+  13      12        14       0       8793     80.0       34         F          0       20350     16650     3700
+  14      45        13       1      20944     30.1        9         F          0       13200     10800     2400
+  15      45         5       0       1051     58.9       21         F          0       20900     17100     3800
+  16      30        12       1      25387     22.5       33         F          0       25850     21150     4700
+  17      12         7       0      11888     88.5       13         F          0       37400     30600     6800
+  18      30        14       0      18426     32.5        7         W          0        7700      6300     1400
+  19       .        19       0      22046     80.9       29         W          0       35200     28800     6400
+  20      30         6       0      27888     43.4        8         F          0       12100      9900     2200
+
+                                                                                     mths_
+        total_                                                                      since_
+         rec_                   collection_     last_     last_     collections_     last_                    annual_
+         late_                   recovery_     pymnt_    credit_      12_mths_      major_    application_      inc_
+ Obs      fee     recoveries        fee         amnt     pull_d        ex_med        derog        type         joint
+
+   1      15          120            20          495     JAN-16           0            .       INDIVIDUAL        .
+   2       0          120            20          110     JAN-16           0           40       INDIVIDUAL        .
+   3      15            0            20          930     JAN-16           0           40       INDIVIDUAL        .
+   4       0            0             0         1005     JAN-16           0            .       INDIVIDUAL        .
+   5       0            0             0          210     JAN-16           0           40       INDIVIDUAL        .
+   6      15            0             0          484     JAN-16           0            .       INDIVIDUAL        .
+   7      15            0             0          176     JAN-16           0            .       INDIVIDUAL        .
+   8      15            0             0          750     JAN-16           0            .       INDIVIDUAL        .
+   9      15            0             0          555     JAN-16           0            .       INDIVIDUAL        .
+  10      15          120             0          165     JAN-16           0           40       INDIVIDUAL        .
+  11      15            0             0          540     JAN-16           0            .       INDIVIDUAL        .
+  12      15            0             0          285     JAN-16           0           40       INDIVIDUAL        .
+  13      15            0             0          407     JAN-16           0           40       INDIVIDUAL        .
+  14       0            0             0          264     JAN-16           0           40       INDIVIDUAL        .
+  15      15            0             0          418     JAN-16           0           40       INDIVIDUAL        .
+  16       0            0             0          517     JAN-16           0           40       INDIVIDUAL        .
+  17       0          120            20         1020     JAN-16           0           40       INDIVIDUAL        .
+  18       0            0             0          210     JAN-16           0            .       INDIVIDUAL        .
+  19      15            0             0          960     JAN-16           0           40       INDIVIDUAL        .
+  20      15          120            20          330     JAN-16           0            .       INDIVIDUAL        .
+
+
+                                              total_
+                  acc_      tot_     tot_      rev_
+         dti_     now_     coll_     cur_       hi_     Months_    Months_
+ Obs    joint    delinq     amt       bal       lim        36         60
+
+   1      .         0       500     154496     56993       .          1
+   2      .         0         0     123054     81750       .          1
+   3      .         0         0     183267     50898       1          .
+   4      .         0         0     103485     70078       1          .
+   5      .         0       500      97797     84929       1          .
+   6      .         0       500      40653     75335       .          1
+   7      .         0       500       7054     31897       .          1
+   8      .         0         0      74247     66897       1          .
+   9      .         0         0     167682     48583       1          .
+  10      .         0         0      56323      8669       .          1
+  11      .         0         0     125123     86146       1          .
+  12      .         0       500      65921     73578       1          .
+  13      .         0         0     176068     34322       .          1
+  14      .         0         0      11377     28796       .          1
+  15      .         0         0     119954      6513       .          1
+  16      .         0         0       5022      7416       .          1
+  17      .         0         0      43794     12261       1          .
+  18      .         0         0     101041     15995       1          .
+  19      .         0       500     163190     89308       1          .
+  20      .         0         0      70151      5434       1          .
+
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     8
+
+                                                   The FREQ Procedure
+
+                                                emp_length    Frequency
+                                                ------------------------
+                                                10+ YEARS             6
+                                                3 YEARS               7
+                                                5 YEARS               8
+                                                < 1 YEAR              9
+
+                                            title                 Frequency
+                                            --------------------------------
+                                            CAR LOAN                      7
+                                            CREDIT CARD REFI             10
+                                            DEBT CONSOLIDATION            5
+                                            OTHER                         8
+
+                                               last_pymnt_d    Frequency
+                                               --------------------------
+                                               JAN-15                 30
+
+                                               next_pymnt_d    Frequency
+                                               --------------------------
+                                               Undeclared             30
+
+                                                VAR51         Frequency
+                                                ------------------------
+                                                Undeclared           30
+
+                                             annual_inc_joint    Frequency
+                                             ------------------------------
+
+                                                 Frequency Missing = 30
+
+                                                dti_joint    Frequency
+                                                -----------------------
+
+                                                 Frequency Missing = 30
+                                         Frequency of all categorical variable   12:08 Saturday, November 28, 2026     9
+
+  Obs    emp_title                                                                                               id
+
+    1    TEACHER                                                                                                 10001
+    2    MANAGER                                                                                                 10002
+    3    TEACHER                                                                                                 10003
+    4    MANAGER                                                                                                 10004
+    5    MANAGER                                                                                                 10005
+    6    TEACHER                                                                                                 10006
+    7    Undeclared                                                                                              10007
+    8    DRIVER                                                                                                  10008
+    9    DRIVER                                                                                                  10009
+   10    NURSE                                                                                                   10010
+
+  Obs    grade    review
+
+    1      D      Fair/Poor
+    2      A      Excellent
+    3      B      Good
+    4      D      Fair/Poor
+    5      D      Fair/Poor
+    6      F      Fair/Poor
+    7      E      Fair/Poor
+    8      E      Fair/Poor
+    9      E      Fair/Poor
+   10      F      Fair/Poor
+
